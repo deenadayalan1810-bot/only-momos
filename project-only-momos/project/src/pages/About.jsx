@@ -124,7 +124,7 @@ const About = () => {
       </section>
 
       {/* Team Section */}
-      <section className="page-section">
+      {/* <section className="page-section">
         <Container>
           <SectionTitle 
             title="Meet Our Team" 
@@ -153,7 +153,7 @@ const About = () => {
             ))}
           </Row>
         </Container>
-      </section>
+      </section> */}
     </>
   );
 };

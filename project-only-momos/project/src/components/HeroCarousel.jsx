@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { Carousel, Button, Container, Row, Col } from 'react-bootstrap';
 import './Hero.css';
 import slider1 from '../images/slider1.webp';
@@ -46,6 +46,16 @@ const slides = [
 ];
 
 const HeroCarousel = () => {
+  const [isMobile, setIsMobile] = useState(window.innerWidth < 768);
+
+  useEffect(() => {
+    const handleResize = () => {
+      setIsMobile(window.innerWidth < 768);
+    };
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
+
   return (
     <Carousel controls={true} indicators={false} fade interval={3000}>
       {slides.map((slide, index) => (
@@ -54,11 +64,12 @@ const HeroCarousel = () => {
             className="hero-section"
             style={{
               backgroundImage: `url(${slide.backgroundImage})`,
-              height: '100vh',
-              backgroundSize: 'cover',
+              height: isMobile ? '60vh' : '100vh',
+              backgroundSize: isMobile ? 'contain' : 'cover',
+              backgroundRepeat: 'no-repeat',
               backgroundPosition: 'center',
               position: 'relative',
-              color: 'white'
+              color: 'white',
             }}
           >
             <div
@@ -69,7 +80,7 @@ const HeroCarousel = () => {
                 left: 0,
                 width: '100%',
                 height: '100%',
-                backgroundColor: 'rgba(0, 0, 0, 0.5)'
+                backgroundColor: 'rgba(0, 0, 0, 0.5)',
               }}
             ></div>
 
@@ -78,13 +89,13 @@ const HeroCarousel = () => {
               style={{
                 position: 'relative',
                 zIndex: 2,
-                top: '10%'
+                top: '10%',
               }}
             >
               <Row className="justify-content-center text-center">
                 <Col md={10} lg={8}>
-                  <h1 className="display-4 fw-bold mb-4">{slide.title}</h1>
-                  <p className="lead mb-4">{slide.subtitle}</p>
+                  <h1 className="display-6 fw-bold mb-3">{slide.title}</h1>
+                  <p className="lead mb-3">{slide.subtitle}</p>
                   {slide.buttonText && slide.buttonLink && (
                     <Button
                       variant={slide.buttonVariant || 'primary'}
