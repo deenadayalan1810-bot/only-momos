@@ -123,7 +123,7 @@ const About = () => {
         </Container>
       </section>
 
-      {/* Team Section */}
+      {/* Team Sectiond */}
       {/* <section className="page-section">
         <Container>
           <SectionTitle 
